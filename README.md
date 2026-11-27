@@ -70,6 +70,7 @@ A SQL project on the public Olist Brazilian e-commerce dataset (Kaggle). It answ
 
 | File | What it is |
 |------|------------|
+| [Query results (Google Sheets)](https://docs.google.com/spreadsheets/d/14C3bsIWkPl3yxafep3Tv56ctt9E-Z-X3LhmkjaT3acI/edit?usp=sharing) | Query results, one sheet per question, with the SQL used |
 | `olist_analysis.sql` | Data quality checks and the five analysis queries, with comments |
 | `build_db.py` | Loads the CSVs into `olist.db` with numeric types and indexes |
 | `Olist_SQL_Results.xlsx` | Query results, one sheet per question (add only if you upload it) |
