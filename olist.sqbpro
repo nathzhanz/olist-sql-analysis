@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="olist.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1666"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="category_translation" custom_title="0" dock_id="1" table="4,20:maincategory_translation"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011300ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">WITH cat AS (
+    SELECT COALESCE(t.product_category_name_english, 'unknown') AS category,
+           COUNT(DISTINCT i.order_id)                           AS orders,
+           ROUND(SUM(i.price), 0)                               AS revenue
+    FROM order_items i
+    JOIN orders o             ON o.order_id = i.order_id
+    JOIN products p           ON p.product_id = i.product_id
+    LEFT JOIN category_translation t ON t.product_category_name = p.product_category_name
+    WHERE o.order_status = 'delivered'
+    GROUP BY 1
+)
+SELECT category, orders, revenue,
+       ROUND(100.0 * revenue / SUM(revenue) OVER (), 1)                        AS pct_of_revenue,
+       ROUND(100.0 * SUM(revenue) OVER (ORDER BY revenue DESC)
+             / SUM(revenue) OVER (), 1)                                        AS cumulative_pct
+FROM cat
+ORDER BY revenue DESC
+LIMIT 10;</sql><current_tab id="0"/></tab_sql></sqlb_project>
