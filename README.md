@@ -15,6 +15,34 @@ A SQL project on the public Olist Brazilian e-commerce dataset (Kaggle). It answ
 | 4 | Does late delivery lower review scores? | Yes, strongly. Late orders average 2.57 stars and 54.1% score 1 or 2. On-time orders average 4.29 and 9.2% score 1 or 2. |
 | 5 | How many customers come back? | Only 3.0% of customers (2,801 of 93,358) ordered more than once. They account for 6.1% of orders. |
 
+## Screenshots
+
+**Database structure (8 tables)**
+
+![Database structure](images/db_structure.png)
+
+**Q1. Revenue by category**
+
+![Q1](images/q1_revenue.png)
+
+**Q2. Monthly trend**
+
+![Q2 part 1](images/q2_monthly1_trend.png.png)
+![Q2 part 2](images/q2_monthly2_trend.png.png)
+
+**Q3. Delivery by state**
+
+![Q3 part 1](images/q3_delivery1_by_state.png)
+![Q3 part 2](images/q3_delivery2_by_state.png.png)
+
+**Q4. Late delivery vs review score**
+
+![Q4](images/q4_late_vs_review.png)
+
+**Q5. Repeat customers**
+
+![Q5](images/q5_repeat_customers.png)
+
 ## Data quality issues found
 
 - 814 review IDs repeat, and 547 orders have more than one review. Queries keep the most recent review per order, otherwise scores and counts are double counted.
@@ -44,6 +72,8 @@ A SQL project on the public Olist Brazilian e-commerce dataset (Kaggle). It answ
 |------|------------|
 | `olist_analysis.sql` | Data quality checks and the five analysis queries, with comments |
 | `build_db.py` | Loads the CSVs into `olist.db` with numeric types and indexes |
+| `Olist_SQL_Results.xlsx` | Query results, one sheet per question (add only if you upload it) |
+| `images/` | Screenshots of the results |
 
 ## How to run
 
@@ -53,4 +83,4 @@ A SQL project on the public Olist Brazilian e-commerce dataset (Kaggle). It answ
 
 ## Author
 
-[Your name] · [LinkedIn] · [GitHub]
+Muhammad Naufal Athallah · [LinkedIn](https://www.linkedin.com/in/naufalthal) · [GitHub](https://github.com/nathzhanz)
