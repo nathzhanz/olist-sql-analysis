@@ -27,13 +27,13 @@ A SQL project on the public Olist Brazilian e-commerce dataset (Kaggle). It answ
 
 **Q2. Monthly trend**
 
-![Q2 part 1](images/q2_monthly1_trend.png.png)
-![Q2 part 2](images/q2_monthly2_trend.png.png)
+![Q2 part 1](images/q2_monthly1_trend.png)
+![Q2 part 2](images/q2_monthly2_trend.png)
 
 **Q3. Delivery by state**
 
 ![Q3 part 1](images/q3_delivery1_by_state.png)
-![Q3 part 2](images/q3_delivery2_by_state.png.png)
+![Q3 part 2](images/q3_delivery2_by_state.png)
 
 **Q4. Late delivery vs review score**
 
